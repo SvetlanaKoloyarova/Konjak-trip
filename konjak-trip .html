@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поход на Конжаковский Камень | Маршрут, меню, снаряжение</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f0f4f0;
+            color: #1a2a1a;
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: linear-gradient(135deg, #2d5a2c, #1a3a1a);
+            color: white;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .dates {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .location {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        /* Cards Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #4a8c4a;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            margin: 1rem 0 0.5rem 0;
+            color: #2d5a2c;
+        }
+
+        .day-badge {
+            background: #e8f0e8;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2d5a2c;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        .meal-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .meal-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e5e9e5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .meal-list li:last-child {
+            border-bottom: none;
+        }
+
+        .meal-name {
+            font-weight: 500;
+        }
+
+        .meal-desc {
+            font-size: 0.85rem;
+            color: #5a6e5a;
+        }
+
+        .cost-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .cost-table th, .cost-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e9e5;
+        }
+
+        .cost-table th {
+            background: #f5f8f5;
+            font-weight: 600;
+        }
+
+        .total-row {
+            font-weight: 700;
+            background: #e8f0e8;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #4a8c4a;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .tip-box {
+            background: #fef7e0;
+            border-left: 4px solid #f5a623;
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #5a6e5a;
+            font-size: 0.85rem;
+            border-top: 1px solid #d0dcd0;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🏔️ Поход на Конжаковский Камень</h1>
+        <div class="dates">6–8 июля 2026 | 3 дня | 2 человека</div>
+        <div class="location">📍 Старт: Карпинск — 9-й км марафонской тропы</div>
+    </div>
+
+    <div class="grid">
+        <!-- РАСПИСАНИЕ -->
+        <div class="card">
+            <h2>📅 Расписание по дням</h2>
+            <div style="margin-top: 1rem;">
+                <div class="day-badge">День 1 · 6 июля</div>
+                <p><strong>🚗 Заезд и ходка до стоянки (9 км)</strong><br>
+                Нижний Тагил → Карпинск → старт → пешком до 9-го км с рюкзаками.<br>
+                <span class="badge">Ужин</span> на стоянке (макароны с соусом и беконом).</p>
+
+                <div class="day-badge" style="margin-top: 1rem;">День 2 · 7 июля</div>
+                <p><strong>🏔️ Штурм вершины (12 км в одну сторону)</strong><br>
+                С стоянки налегке до вершины Конжаковский Камень (1569 м).<br>
+                <span class="badge">Завтрак</span> в лагере, <span class="badge">перекус</span> на маршруте, горячий чай на вершине, <span class="badge">ужин</span> по возвращению.</p>
+
+                <div class="day-badge" style="margin-top: 1rem;">День 3 · 8 июля</div>
+                <p><strong>🎒 Возвращение к машине (9 км)</strong><br>
+                Сбор лагеря, завтрак, ходка до машины, перекус в дороге, ужин в Карпинске.</p>
+            </div>
+        </div>
+
+        <!-- МЕНЮ -->
+        <div class="card">
+            <h2>🍽️ Меню на 3 дня (на 2 человек)</h2>
+            
+            <h3>🥪 Холодный перекус (в дорогу 6 июля)</h3>
+            <ul class="meal-list">
+                <li><span>Хлеб</span><span>½ буханки</span></li>
+                <li><span>Колбаса вяленая</span><span>100 г</span></li>
+                <li><span>Сыр</span><span>100 г</span></li>
+                <li><span>Карпаччо из курогрудки</span><span>100 г</span></li>
+                <li><span>Яблоки</span><span>2 шт</span></li>
+                <li><span>Печеньки</span><span>6–8 шт</span></li>
+            </ul>
+
+            <h3>🍝 Ужин 6 июля (на стоянке)</h3>
+            <ul class="meal-list">
+                <li><span>Макароны</span><span>300 г</span></li>
+                <li><span>Бекон</span><span>150 г</span></li>
+                <li><span>Томаты консервированные</span><span>½ банки</span></li>
+                <li><span>Лук красный</span><span>1 шт</span></li>
+                <li><span>Перец болгарский</span><span>1 шт</span></li>
+                <li><span>Сыр (посыпка)</span><span>50 г</span></li>
+                <li><span>Сливки</span><span>50 мл</span></li>
+            </ul>
+
+            <h3>🍳 Завтрак 7 июля (в лагере)</h3>
+            <ul class="meal-list">
+                <li><span>Овсянка + Каша «Дружба»</span><span>250 г</span></li>
+                <li><span>Сливки / топлёное масло</span><span>70 мл / 20 г</span></li>
+                <li><span>Сгущёнка</span><span>100 г</span></li>
+                <li><span>Кофе</span><span>3 ч.л.</span></li>
+            </ul>
+
+            <h3>🥾 Перекус на вершину (7 июля, с собой)</h3>
+            <ul class="meal-list">
+                <li><span>Бутерброды (хлеб + сыр + карпаччо/колбаса)</span><span>½ буханки</span></li>
+                <li><span>Орехи, яблоки, печеньки, маршмеллоу</span><span>100+150 г</span></li>
+                <li><span>Термос кофе/чая</span><span>1 л</span></li>
+            </ul>
+
+            <h3>🥘 Ужин 7 июля (вернулись в лагерь)</h3>
+            <ul class="meal-list">
+                <li><span>Гречка</span><span>300 г</span></li>
+                <li><span>Тушёнка</span><span>1 банка</span></li>
+                <li><span>Лук</span><span>½ шт</span></li>
+            </ul>
+
+            <h3>☀️ Завтрак 8 июля и перекус в дорогу</h3>
+            <ul class="meal-list">
+                <li><span>Булгур</span><span>200 г</span></li>
+                <li><span>Остатки сгущёнки, орехов, сыра, колбасы</span><span>—</span></li>
+                <li><span>Хлеб (остатки)</span><span>—</span></li>
+            </ul>
+        </div>
+
+        <!-- СНАРЯЖЕНИЕ -->
+        <div class="card">
+            <h2>🎒 Снаряжение</h2>
+            <h3>🏕️ Палаточное</h3>
+            <ul class="meal-list">
+                <li>Палатка трекинговая</li>
+                <li>Спальник (комфорт 0°C … -5°C)</li>
+                <li>Коврик (пенка или надувной)</li>
+                <li>Налобный фонарь + батарейки</li>
+                <li>Рюкзак 70–80 л</li>
+            </ul>
+
+            <h3>🧥 Одежда (по слоям)</h3>
+            <ul class="meal-list">
+                <li>Термобельё (синтетика)</li>
+                <li>Флисовая кофта / треккинговая рубашка</li>
+                <li>Мембранная куртка + ветрозащитные штаны</li>
+                <li>Лёгкий пуховик, шапка, бафф, перчатки</li>
+                <li>Треккинговые ботинки (высокие) + палки</li>
+                <li>Запас чистого термобелья, носков, футболки</li>
+                <li>SPF 50+, солнечные очки (кат. 3–4), гигиеническая помада</li>
+            </ul>
+
+            <h3>🩺 Аптечка</h3>
+            <ul class="meal-list">
+                <li>Лейкопластырь рулонный + мозольный</li>
+                <li>Эластичный бинт, антисептик</li>
+                <li>Ибупрофен, Кеторол (обезбол)</li>
+                <li>Лоперамид, Смекта (ЖКТ)</li>
+                <li>Супрастин (аллергия на комаров/пыльцу)</li>
+                <li>Репеллент от комаров + фумигатор</li>
+            </ul>
+
+            <h3>🍳 Кухня</h3>
+            <ul class="meal-list">
+                <li>Горелка + газ (1 баллон на 3 дня)</li>
+                <li>Котёл 3–4 л, кружка/миска/ложка/нож</li>
+                <li>Термос 1 л (на вершину)</li>
+                <li>Влажные салфетки, туалетная бумага</li>
+            </ul>
+            <div class="tip-box">
+                💡 <strong>Совет:</strong> Упакуйте всё в гермомешки — на Конжаке часты дожди и туманы. Компас в этом районе не работает из-за залежей железной руды, ориентируйтесь по треку и километровым столбам.
+            </div>
+        </div>
+    </div>
+
+    <!-- СМЕТА -->
+    <div class="card" style="margin-bottom: 1.5rem;">
+        <h2>💰 Смета похода (на 2 человек)</h2>
+        <table class="cost-table">
+            <thead>
+                <tr><th>Статья расходов</th><th>Сумма (руб)</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Продукты (без вина)</td><td>~1 600</td></tr>
+                <tr><td>Вино (3 л, бюджетное)</td><td>~1 500</td></tr>
+                <tr><td>Аренда машины (3 суток × 2000 руб)</td><td>6 000</td></tr>
+                <tr><td>Бензин (550 км, 10 л/100 км, АИ-95)</td><td>~3 740</td></tr>
+                <tr class="total-row"><td><strong>ИТОГО на 2 человек</strong></td><td><strong>~12 840 руб</strong></td></tr>
+                <tr><td><strong>На 1 человека</strong></td><td><strong>~6 420 руб</strong></td></tr>
+            </tbody>
+        </table>
+        <div class="tip-box">
+            ⚠️ Аренда может потребовать залог (обычно 5 000–15 000 руб, возвращается). При желании сэкономить: замените часть вина на крепкий алкоголь (меньше вес и цена) или найдите аренду дешевле.
+        </div>
+    </div>
+
+    <!-- ПОЛЕЗНЫЕ СОВЕТЫ -->
+    <div class="card">
+        <h2>🗺️ Полезные советы для маршрута</h2>
+        <ul class="meal-list">
+            <li><strong>Навигация:</strong> Скачайте GPX-трек на телефон (OsmAnd / Maps.me). Километровые столбы и красные вешки идут от 0 до 21 км.</li>
+            <li><strong>Вода:</strong> Есть на 9 км (у балагана), на Поляне художников (13–14 км) и на Иовском плато (19–20 км). На финишном курумнике воды нет — берите запас.</li>
+            <li><strong>Комары:</strong> В лесу до 14 км комаров и мошки очень много. Репеллент и фумигатор обязательны.</li>
+            <li><strong>Погода:</strong> На вершине даже в июле +5…+10°C и сильный ветер. Обязательно берите пуховик, шапку и непромокаемые перчатки.</li>
+            <li><strong>Связь:</strong> Пропадает в начале маршрута. Предупредите близких о маршруте и сроках.</li>
+            <li><strong>Обувь:</strong> Только высокие треккинговые ботинки с жёсткой подошвой. Курумники (россыпи камней) быстро убьют кроссовки.</li>
+        </ul>
+        <div style="margin-top: 1rem; text-align: center; padding: 1rem; background: #e8f0e8; border-radius: 16px;">
+            🌄 <strong>Хорошего восхождения на Конжаковский Камень!</strong> Берегите себя и оставляйте природу чистой.
+        </div>
+    </div>
+
+    <div class="footer">
+        📍 Маршрут: 9-й км → Поляна художников → Иовское плато → вершина 1569 м (туда-обратно ~42 км)<br>
+        Создано по вашему чек-листу | Июль 2026
+    </div>
+</div>
+</body>
+</html>
